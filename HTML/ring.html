@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Ring 💍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fff0f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      position: relative;
+      text-align: center;
+      overflow-x: hidden;
+      padding-top: 60px;
+    }
+
+    .home-button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: #ddd;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #333;
+      transition: background-color 0.3s ease;
+      z-index: 1001;
+    }
+
+    .home-button:hover {
+      background-color: #bbb;
+    }
+
+    .proposal-text {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #c40044;
+      margin-bottom: 20px;
+    }
+
+    .button-container {
+      margin-bottom: 30px;
+    }
+
+    .yes-btn {
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      background-color: #ff4d6d;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .yes-btn:hover {
+      background-color: #e60039;
+    }
+
+    img.ring-img {
+      max-width: 300px;
+      width: 80%;
+      border-radius: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 0 15px rgba(196,0,68,0.3);
+    }
+
+    .hint-text {
+      font-size: 0.9rem;
+      color: #888;
+      margin-bottom: 15px;
+    }
+
+    .magic-btn {
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      background-color: #ff4d6d;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .magic-btn:hover {
+      background-color: #e60039;
+    }
+
+    #videoOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: black;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 2000;
+    }
+
+    #videoOverlay video {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 12px;
+      box-shadow: 0 0 30px black;
+    }
+
+    .video-back-button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: #ffdddd;
+      color: #222;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 2001;
+    }
+
+    .video-back-button:hover {
+      background-color: #ffbdbd;
+    }
+
+    #ringFlash {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 20rem;
+      opacity: 0;
+      animation: none;
+      z-index: 3000;
+      pointer-events: none;
+    }
+
+    @keyframes flashRing {
+      0% { opacity: 0; transform: scale(0.3) translate(-50%, -50%); }
+      50% { opacity: 1; transform: scale(1.5) translate(-50%, -50%); }
+      100% { opacity: 0; transform: scale(1) translate(-50%, -50%); }
+    }
+
+    .heart, .flower {
+      position: fixed;
+      font-size: 2rem;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .heart {
+      color: #ff4d6d;
+      animation: floatUp 4s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-200px) scale(1.5); }
+    }
+
+    .flower {
+      top: -50px;
+      opacity: 0.95;
+      animation: flowerFall linear forwards;
+      z-index: 9998;
+    }
+
+    @keyframes flowerFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="home-button" onclick="goHome()">Home</button>
+
+  <div class="proposal-text">WILL YOU MEMORY? 😘</div>
+
+  <div class="button-container">
+    <button class="yes-btn yes-option">Yes</button>
+  </div>
+
+  <img src="p2.jpg" alt="Ring" class="ring-img" />
+  <p class="hint-text">Click the 💍</p>
+
+  <button class="magic-btn" onclick="activateMagic()">💍</button>
+
+  <div id="ringFlash">💍</div>
+
+  <audio id="backgroundMusic" src="m2.mp3" loop></audio>
+
+  <div id="videoOverlay">
+    <button class="video-back-button" onclick="closeVideo()">Back</button>
+    <video id="proposalVideo" controls>
+      <source src="v1.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const bgMusic = document.getElementById('backgroundMusic');
+    const ringFlash = document.getElementById('ringFlash');
+    const proposalVideo = document.getElementById('proposalVideo');
+    const videoOverlay = document.getElementById('videoOverlay');
+
+    function goHome() {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+      window.location.href = 'love.html';
+    }
+
+    function playVideo() {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+      videoOverlay.style.display = 'flex';
+      proposalVideo.currentTime = 0;
+      proposalVideo.play();
+    }
+
+    function closeVideo() {
+      proposalVideo.pause();
+      videoOverlay.style.display = 'none';
+      bgMusic.play().catch(err => console.warn("Autoplay blocked:", err));
+    }
+
+    function flashRing() {
+      ringFlash.style.animation = 'none';
+      void ringFlash.offsetWidth;
+      ringFlash.style.animation = 'flashRing 1s ease-in-out';
+    }
+
+    function launchConfettiAndHearts() {
+      confetti({
+        particleCount: 100,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }
+
+    function generateHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = Math.random() * 20 + 60 + 'vh';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    function generateFlower() {
+      const flowerEmojis = ['🌸', '🌷', '🌼', '💐', '🌺', '🌻'];
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.innerText = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.fontSize = (Math.random() * 1.5 + 1.2) + 'rem';
+      const duration = Math.random() * 3 + 5;
+      flower.style.animationDuration = duration + 's';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), duration * 1000);
+    }
+
+    function startInfinityFlowers() {
+      setInterval(generateFlower, 300);
+    }
+
+    function startInfinityHearts() {
+      setInterval(generateHeart, 1000);
+    }
+
+    function activateMagic() {
+      flashRing();
+      launchConfettiAndHearts();
+      startInfinityFlowers();
+      startInfinityHearts();
+      // Start playing music when ring button clicked
+      bgMusic.play().catch(err => console.warn("Autoplay blocked:", err));
+    }
+
+    // Attach event listener for the Yes button
+    document.querySelector('.yes-option').addEventListener('click', () => {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+      launchConfettiAndHearts();
+      playVideo();
+    });
+
+    // Resume music when video ends naturally
+    proposalVideo.addEventListener('ended', () => {
+      videoOverlay.style.display = 'none';
+      bgMusic.play().catch(err => console.warn("Autoplay blocked:", err));
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Second Page</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Home button (top right) */
+    .home-button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      background-color: #ddd;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    .home-button:hover {
+      background-color: #bbb;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    img {
+      max-width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .button:hover {
+      background-color: #e60039;
+    }
+
+   .overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 230, 240, 0.8);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+  overflow: hidden;
+}
+
+
+
+    .overlay-text {
+  font-size: 1.2rem;
+  color: #c40044;
+  max-width: 800px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+
+    .back-button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #bbb;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .back-button:hover {
+      background-color: #999;
+    }
+
+    /* RING EFFECT */
+    .ring-flash {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 5rem;
+      opacity: 0;
+      z-index: 1001;
+      animation: flashRing 1s ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes flashRing {
+      0% { opacity: 0; transform: scale(0.5) translate(-50%, -50%); }
+      50% { opacity: 1; transform: scale(1.2) translate(-50%, -50%); }
+      100% { opacity: 0; transform: scale(1) translate(-50%, -50%); }
+    }
+    .flower {
+  position: fixed;
+  top: -50px;
+  font-size: 2.5rem; /* Larger flowers */
+  z-index: 10;
+  animation: flowerFall linear forwards;
+  pointer-events: none;
+  opacity: 1;
+  text-shadow: 0 0 6px rgba(255, 100, 150, 0.7); /* Glow around the flower */
+  transition: transform 0.3s ease;
+}
+
+
+
+@keyframes flowerFall {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(30px) translateY(120vh) rotate(360deg);
+    opacity: 0.8;
+  }
+}
+
+
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Top-right Home button -->
+  <button class="home-button" onclick="goToHome()">Home</button>
+
+  <!-- Main content -->
+  <div class="content" id="mainContent">
+    <img src="pic1.jpg" alt="Cute Image" />
+
+    <button class="button" onclick="showMessage()">Show Message</button>
+    <button class="button" onclick="flashRing()">💍</button>
+  </div>
+
+  <!-- Fullscreen message overlay -->
+  <div class="overlay" id="messageOverlay">
+    <div class="overlay-text">Hoy masang 6 years and counting till the very end, no choice naka , pero in a good way HAHAHAHAH. We really know na talaga each other at balu ku ita at asabi ku ita kaya sana mipag bigay kata kasi not all the times we good and ali naman lagi smooth pero asahan mu yaku madalas intindihan daka and syempre give and take, we really need to choose each other thru ups and down but this time it’s different, kasi we put God on the center of our relationship and we do it right this time
+
+This time metutu naku I really know na what’s the meaning of love and it’s because of you. I’ts not from the eyes na we always together but it’s coming from the heart kasi right now we on LDR eh. Let’s be real masakit talaga LDR, a bit of sacrifice my love, patience, let’s be transparent and issoke to me na we don't talk that much kasi we have priorities pa and I don’t want that updating na feels like a chore want ku love itang kusa because you want to   and you love me. Itang misan alang call issoke kasi minsan super busy talaga, but sana kapag ing metung kekata down bad ya we must be there always for each other. I understand naman na busy ka kaya issoke mu bastat when that time comes talaga after this sacrifices we will be together soon
+
+Don’t be frustrated love, I know and I can feel it kasi eka manakit work makanyan talaga love and it doesn’t mean you’re not trying, tandanan mu the hardest thing or part is itang first step, diba atyu ka first step ngeni mag hanap work pero as soon as you find one, life goes on na
+
+I’m scared love and it’s because ita, let that past be a lesson and we won’t go back to it na love mistake na nga diba so alitana ulitan. this day marks us we know each other na for 6 years  kaya sana we will be honest and faithful to each other. peka habilin kurin keka love don’t base king opinion naning aliwa always listen to yourself and your heart love haa? ita pin love ko issoke na pagbusitan muku mag yap ka or what so ever bastat if that’s the thing para gaan ka araramdaman that’s fine with me and always remember kakampi muku.
+
+Want ku talaga love no more silent treatment please? kasi it kills the relationship eh no more secrets please, if there’s a problem tell me and let’s talk about it. Tsaka balu munaman love kapag need ku ing comfort mu konting I love you lang nabola mo na ako, wala na umikot na ulit ako HAHAHAHAHAH.
+
+Right now we can’t be together yet but we will be no matter what, this distance my loves isn’t forever, but we are. as soon us we pass thru this hard things we will be together again love but that time it will be different because we will do everything that we dream of….. seems so cheesy na love or kikilig ka balu munaman makatak ku… I love you 💖
+
+yours and forever,
+Frantz Kylle Calma
+
+</div>
+    <button class="back-button" onclick="goBack()">Back</button>
+  </div>
+
+  <!-- Hidden ring that will flash -->
+  <div class="ring-flash" id="ringFlash">💍</div>
+
+
+  <audio id="loveSong" src="m1.mp3" preload="auto"></audio>
+
+  <script>
+    const music = document.getElementById("loveSong");
+
+    function showMessage() {
+  document.getElementById('mainContent').style.display = 'none';
+  document.getElementById('messageOverlay').style.display = 'flex';
+  music.currentTime = 0;
+  music.play().catch(e => {
+    console.log("Music playback was blocked.");
+  });
+  startFlowerRain(); // 🌸 START flower rain
+}
+
+function goBack() {
+  document.getElementById('messageOverlay').style.display = 'none';
+  document.getElementById('mainContent').style.display = 'flex';
+  music.pause();
+  stopFlowerRain(); // 🌸 STOP flower rain
+}
+
+
+    function goBack() {
+      document.getElementById('messageOverlay').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'flex';
+      music.pause();
+    }
+
+    function goToHome() {
+      window.location.href = 'dette.html'; 
+    }
+
+   function flashRing() {
+  const ring = document.getElementById("ringFlash");
+  ring.style.animation = 'none';      
+  void ring.offsetWidth;              
+  ring.style.animation = 'flashRing 1s ease-in-out';
+
+ 
+  setTimeout(() => {
+    window.location.href = 'ring.html'; 
+  }, 1000);
+}
+
+let flowerInterval;
+
+function startFlowerRain() {
+  const flowerEmojis = ['🌸', '🌷', '🌼', '💐', '🌺', '🌻'];
+
+  flowerInterval = setInterval(() => {
+    const flower = document.createElement('div');
+    flower.classList.add('flower');
+    flower.innerText = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+    flower.style.left = Math.random() * 100 + 'vw';
+    flower.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+    const duration = Math.random() * 4 + 6; // 6–10s fall
+    flower.style.animationDuration = duration + 's';
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), duration * 1000);
+  }, 300); // adjust density
+}
+
+function stopFlowerRain() {
+  clearInterval(flowerInterval);
+}
+
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+</body>
+</html> 

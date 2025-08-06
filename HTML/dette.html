@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Heart Button Page</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffe6e6;
+      font-family: sans-serif;
+      text-align: center;
+    }
+
+    .heart-button {
+      font-size: 5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: red;
+      animation: pulse 1.5s infinite;
+      transition: transform 0.2s;
+    }
+
+    .heart-button:hover {
+      transform: scale(1.2);
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      color: #a80000;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <button class="heart-button" onclick="goToNextPage()">❤️</button>
+  <div class="message">HOY MASANG</div>
+
+  <script>
+    function goToNextPage() {
+      window.location.href = "love.html";
+    }
+  </script>
+</body>
+</html>
